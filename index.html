@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求职直联 · 点击跳转原帖</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f7fa; padding: 16px 12px 40px; color: #1e1e2f; }
+        .header h1 { font-size: 26px; font-weight: 600; background: linear-gradient(135deg, #ff6b35, #f5a623); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .subhead { color: #5e6f8c; font-size: 15px; border-left: 4px solid #ff6b35; padding-left: 12px; margin-top: 4px; }
+        .job-card { background: white; border-radius: 24px; padding: 18px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+        .platform-tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 30px; margin-bottom: 12px; background: #f0f3f8; }
+        .platform-tag.xiaohongshu { background: #fe2c55; color: white; }
+        .platform-tag.douyin { background: #010101; color: white; }
+        .platform-tag.bilibili { background: #00aeec; color: white; }
+        .job-title { font-size: 18px; font-weight: 620; margin-bottom: 8px; }
+        .job-desc { color: #3f506e; font-size: 14.5px; margin-bottom: 16px; }
+        .contact-btn { background: #ff6b35; color: white; padding: 10px 22px; border-radius: 60px; text-decoration: none; font-weight: 600; display: inline-block; }
+        .footer { margin-top: 40px; text-align: center; color: #7e92ab; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📌 求职原帖直通车</h1>
+        <div class="subhead">点击按钮直接跳转抖音/小红书/B站原帖</div>
+    </div>
+    <div id="jobListContainer"></div>
+    <div class="footer">🌱 人工筛选 · 原帖跳转 · 每日更新</div>
+    <script>
+        const jobData = [
+            // 👇 在这里添加你的求职信息，把 contactValue 换成真实的帖子链接
+            {
+                platform: '小红书',
+                title: '应届生 · 新媒体运营求职',
+                description: '成都，会拍摄和剪辑，作品集在主页。',
+                platformKey: '小红书',
+                contactValue: 'https://www.xiaohongshu.com/explore/xxxxxx',  // 换成真实链接
+                contactDisplay: '📕 查看小红书原帖'
+            },
+            {
+                platform: '抖音',
+                title: '23届 Java开发 在线求捞',
+                description: '有电商项目经验，人在北京。',
+                platformKey: '抖音',
+                contactValue: 'https://v.douyin.com/xxxxxx/',  // 换成真实链接
+                contactDisplay: '🎵 查看抖音原帖'
+            }
+        ];
+        const container = document.getElementById('jobListContainer');
+        function renderCards() {
+            let html = '';
+            jobData.forEach(item => {
+                let platformClass = 'platform-tag';
+                if (item.platform === '小红书') platformClass += ' xiaohongshu';
+                else if (item.platform === '抖音') platformClass += ' douyin';
+                else if (item.platform === 'B站') platformClass += ' bilibili';
+                html += `<div class="job-card">
+                    <span class="${platformClass}">${item.platform}</span>
+                    <div class="job-title">${item.title}</div>
+                    <div class="job-desc">📌 ${item.description}</div>
+                    <a href="${item.contactValue}" target="_blank" class="contact-btn">${item.contactDisplay}</a>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+        renderCards();
+    </script>
+</body>
+</html>
